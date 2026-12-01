@@ -46,7 +46,7 @@ We keep correspondence for as long as it is needed to deal with your matter, and
 
 ## SmartLang (discontinued)
 
-SmartLang was a translation app for Shopify stores that we previously offered. It is no longer available. [CONFIRM: what happened to SmartLang user data, e.g. "All SmartLang account and store data has been deleted." or "SmartLang never had live users."] If you used SmartLang and have a question about your data, write to privacy@pixel-evolve.com.
+SmartLang was a translation app for Shopify stores that we previously offered. It is no longer available. SmartLang never had live users, so no SmartLang user data was collected.
 
 ## Who else receives data
 

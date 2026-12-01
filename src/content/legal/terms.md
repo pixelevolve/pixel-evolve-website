@@ -15,7 +15,7 @@ Each of our products sets out its own terms of use, and those terms apply when y
 
 PermitNav provides legal information, not legal advice or representation, and is not Migrationsverket.
 
-SmartLang, a translation app for Shopify stores we previously offered, has been discontinued and is no longer available. [CONFIRM: no SmartLang subscriptions, payments or refund obligations remain outstanding.]
+SmartLang, a translation app for Shopify stores we previously offered, has been discontinued and is no longer available.
 
 ## Using this website
 
