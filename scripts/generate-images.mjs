@@ -45,17 +45,6 @@ async function generateImages() {
     console.error('✗ favicon.png:', err.message);
   }
 
-  // Generate og-image-translate.png (1200x630)
-  try {
-    const ogTranslateSvg = readFileSync(join(publicDir, 'og-image-translate.svg'));
-    await sharp(ogTranslateSvg)
-      .resize(1200, 630)
-      .png()
-      .toFile(join(publicDir, 'og-image-translate.png'));
-    console.log('✓ og-image-translate.png (1200x630)');
-  } catch (err) {
-    console.error('✗ og-image-translate.png:', err.message);
-  }
 
   console.log('\nDone!');
 }

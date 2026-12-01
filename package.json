@@ -1,7 +1,7 @@
 {
   "name": "pixel-evolve-web",
   "version": "1.0.0",
-  "description": "PixelEvolve - Building tools that help e-commerce businesses grow globally",
+  "description": "PixelEvolve AB company website - building practical software and AI-powered products",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -14,8 +14,7 @@
   "keywords": [
     "astro",
     "pixelevolve",
-    "shopify",
-    "translation"
+    "permitnav"
   ],
   "author": "PixelEvolve AB",
   "license": "UNLICENSED",

@@ -4,45 +4,53 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import Hero from '../components/Hero.astro';
-import ProductsSection from '../components/ProductsSection.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import WhatWeBuild from '../components/WhatWeBuild.astro';
+import { company, permitNav } from '../data/site';
 
-const title = 'PixelEvolve';
-const description = 'Building tools that help e-commerce businesses grow globally. AI-powered solutions for Shopify merchants.';
+const title = 'Practical software and AI-powered products';
+const description =
+  'PixelEvolve AB is an independent software company in Stockholm, building practical software and AI-powered products. Our current project is PermitNav.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.legalName,
+  url: company.url,
+  logo: `${company.url}/logo-full.svg`,
+  description: company.description,
+  email: company.contactEmail,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Stockholm',
+    addressCountry: 'SE',
+  },
+};
 ---
 
 <BaseLayout title={title} description={description}>
-  <Header slot="header" variant="company" showCTA={true} />
+  <Header slot="header" />
 
   <Hero
-    variant="company"
-    title="PixelEvolve"
-    subtitle="Building tools that help e-commerce businesses grow globally"
-    ctaText="Explore Our Products"
-    ctaLink="#products"
-    trustBadgeIcon="🇸🇪"
-    trustBadgeText="Engineered in Stockholm"
+    title="Building practical software and AI‑powered products."
+    subtitle="PixelEvolve AB is an independent software company in Stockholm, working on modern software engineering, applied AI and useful digital products."
+    ctaText="Explore PermitNav"
+    ctaLink={permitNav.url}
+    secondaryCta={{ text: 'View products', link: '/products/' }}
   />
 
-  <ProductsSection />
+  <section class="section bg-white" aria-label="Featured project">
+    <div class="container-wide">
+      <FeaturedProject />
+    </div>
+  </section>
 
-  <Footer slot="footer" variant="company" />
+  <WhatWeBuild />
 
-  <!-- JSON-LD Organization Schema -->
+  <Footer slot="footer" />
+
   <Fragment slot="schema">
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "PixelEvolve AB",
-      "url": "https://pixel-evolve.com",
-      "logo": "https://pixel-evolve.com/logo-full.svg",
-      "description": "Building tools that help e-commerce businesses grow globally",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Stockholm",
-        "addressCountry": "SE"
-      },
-      "sameAs": []
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </Fragment>
 
   <CookieBanner />
