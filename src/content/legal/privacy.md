@@ -42,7 +42,7 @@ The legal basis is our legitimate interest in answering messages sent to us (Art
 
 Our email is provided by Zoho (Zoho Corporation B.V.) and stored in Zoho's EU data centres.
 
-We keep correspondence for as long as it is needed to deal with your matter, and then for at most [RETENTION PERIOD, e.g. 24 months], unless we must keep it longer by law.
+We keep correspondence for as long as it is needed to deal with your matter, and then for at most 12 months, unless we must keep it longer by law.
 
 ## SmartLang (discontinued)
 
