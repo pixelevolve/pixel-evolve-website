@@ -1,0 +1,72 @@
+---
+import PermitNavMark from './PermitNavMark.astro';
+import { permitNav } from '../data/site';
+
+export interface Props {
+  headingLevel?: 'h2' | 'h3';
+  eyebrow?: string;
+}
+
+const { headingLevel = 'h2', eyebrow = 'Featured project' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article
+  id="permitnav"
+  class="featured-card rounded-2xl border border-primary/15 bg-white shadow-card overflow-hidden scroll-mt-24"
+  aria-labelledby="permitnav-title"
+>
+  <div class="h-1 bg-gradient-to-r from-primary-dark via-primary to-evolve" aria-hidden="true"></div>
+
+  <div class="grid gap-10 p-6 sm:p-8 md:p-10 lg:grid-cols-5 lg:gap-12">
+    <!-- Summary -->
+    <div class="lg:col-span-3">
+      {eyebrow && (
+        <p class="text-small font-semibold uppercase tracking-wider text-primary-dark mb-5">{eyebrow}</p>
+      )}
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3 mb-5">
+        <PermitNavMark size={48} class="flex-shrink-0 rounded-[10px]" />
+        <Heading id="permitnav-title" class="text-h3 text-neutral-900 m-0">{permitNav.name}</Heading>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-evolve/10 px-3 py-1 text-small font-medium text-emerald-800">
+          <span class="h-2 w-2 rounded-full bg-evolve" aria-hidden="true"></span>
+          {permitNav.status}
+        </span>
+      </div>
+
+      <p class="text-h4 text-neutral-900 mb-4">{permitNav.headline}</p>
+
+      <p class="text-body text-neutral-600 mb-8 max-w-xl">{permitNav.description}</p>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <a href={permitNav.url} class="btn btn-primary px-7 py-3 w-full sm:w-auto">
+          Explore PermitNav
+          <span aria-hidden="true" class="ml-2">→</span>
+        </a>
+        <p class="text-small font-medium text-neutral-700">{permitNav.usage}</p>
+      </div>
+    </div>
+
+    <!-- Capabilities -->
+    <div class="lg:col-span-2 rounded-xl bg-neutral-50 border border-neutral-100 p-6">
+      <p class="text-small font-semibold text-neutral-900 mb-4">What it does</p>
+      <ul class="space-y-3" role="list">
+        {permitNav.features.map((feature) => (
+          <li class="flex gap-3 text-small text-neutral-700">
+            <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-evolve-dark" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+            </svg>
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-neutral-100 px-6 py-4 sm:px-8 md:px-10">
+    <p class="text-small text-neutral-600">
+      {permitNav.disclaimer}
+      See the <a href={permitNav.privacyUrl} class="underline">PermitNav privacy notice</a>.
+    </p>
+  </div>
+</article>

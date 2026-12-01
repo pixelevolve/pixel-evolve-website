@@ -1,14 +1,17 @@
 # PixelEvolve Website
 
-A modern, SEO-optimized marketing website for PixelEvolve AB, showcasing AI-powered e-commerce tools including the flagship **SmartLang**.
+The company website for PixelEvolve AB, an independent software company in Stockholm. It features **PermitNav**, our current public project.
 
 ## Overview
 
-PixelEvolve builds tools that help e-commerce businesses grow globally. This website serves as the marketing hub for the company, featuring:
+PixelEvolve builds practical software and AI-powered products. The site has:
 
-- **Company homepage** with brand identity and product showcase
-- **Product landing page** for SmartLang
-- **Legal pages** (Privacy Policy, Terms of Service)
+- **Homepage** (`/`): company positioning, featured project (PermitNav), areas of work
+- **Products** (`/products/`): PermitNav (active) and SmartLang (discontinued, archived)
+- **Legal pages** (`/privacy/`, `/terms/`)
+
+`/translate/` used to be the SmartLang landing page and now redirects to `/products/#smartlang`.
+Shared company and product facts live in `src/data/site.ts`.
 
 **Live Site**: [https://pixel-evolve.com](https://pixel-evolve.com)
 
@@ -29,18 +32,18 @@ pixel-evolve-web/
 │   │   ├── Header.astro
 │   │   ├── Footer.astro
 │   │   ├── Hero.astro
-│   │   ├── FeaturesSection.astro
-│   │   ├── PricingSection.astro
-│   │   ├── FAQSection.astro
+│   │   ├── FeaturedProject.astro
+│   │   ├── WhatWeBuild.astro
 │   │   └── ...
 │   ├── layouts/          # Page layouts
 │   │   ├── BaseLayout.astro
 │   │   └── LegalLayout.astro
+│   ├── data/site.ts      # Company and product facts
 │   ├── pages/            # Routes
 │   │   ├── index.astro
+│   │   ├── products.astro
 │   │   ├── privacy.astro
-│   │   ├── terms.astro
-│   │   └── translate/index.astro
+│   │   └── terms.astro
 │   ├── content/          # Markdown content
 │   │   └── legal/
 │   └── styles/
@@ -92,7 +95,7 @@ The site will be available at `http://localhost:4321`
 ### SEO Optimized
 
 - Automatic XML sitemap generation
-- JSON-LD structured data (Organization, SoftwareApplication)
+- JSON-LD structured data (Organization)
 - Open Graph and Twitter Card meta tags
 - Semantic HTML structure
 
@@ -111,25 +114,10 @@ The site will be available at `http://localhost:4321`
 
 ## Pages
 
-### Homepage (`/`)
-
-Company landing page featuring:
-- Animated logo with "The Morph" concept
-- Product showcase section
-- Trust badge ("Engineered in Stockholm")
-
-### SmartLang (`/translate/`)
-
-Product landing page with:
-- Feature highlights (6 key benefits)
-- 3-step "How It Works" guide
-- Pricing tiers (Free, Basic $19/mo, Pro $49/mo)
-- FAQ section
-
-### Legal Pages
-
-- **Privacy Policy** (`/privacy/`)
-- **Terms of Service** (`/terms/`)
+- **Homepage** (`/`)
+- **Products** (`/products/`)
+- **Privacy Policy** (`/privacy/`) and **Terms of Service** (`/terms/`)
+- `/translate/` redirects to `/products/#smartlang`
 
 ## Design System
 

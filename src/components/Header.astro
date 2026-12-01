@@ -1,51 +1,52 @@
 ---
 import Logo from './Logo.astro';
+import { permitNav } from '../data/site';
 
 export interface Props {
-  variant?: 'company' | 'product';
   showCTA?: boolean;
 }
 
-const { variant = 'company', showCTA = true } = Astro.props;
+const { showCTA = true } = Astro.props;
 
-const navLinks = variant === 'company'
-  ? [
-      { href: '/#products', label: 'Products' },
-      { href: '/privacy', label: 'Privacy' },
-      { href: '/terms', label: 'Terms' },
-    ]
-  : [
-      { href: '#features', label: 'Features' },
-      { href: '#pricing', label: 'Pricing' },
-      { href: '#faq', label: 'FAQ' },
-    ];
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/products/', label: 'Products' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/terms/', label: 'Terms' },
+];
 
-const ctaLink = variant === 'company'
-  ? { href: 'https://translate.pixel-evolve.com', label: 'Try SmartLang' }
-  : { href: '#', label: 'Install Free' };
+const normalize = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const currentPath = normalize(Astro.url.pathname);
 ---
 
-<header class="header sticky top-0 z-40 bg-white border-b border-transparent transition-all duration-200">
+<header class="header sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-transparent transition-shadow duration-200">
+  <a href="#main" class="skip-link">Skip to content</a>
   <div class="container-wide px-4 h-16 flex items-center justify-between">
-    <!-- Logo -->
-    <a href={variant === 'company' ? '/' : 'https://pixel-evolve.com'} class="flex-shrink-0">
+    <a href="/" class="flex-shrink-0 rounded" aria-label="PixelEvolve home">
       <Logo variant="full" size="sm" />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-8">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="text-small font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
-        >
-          {link.label}
-        </a>
-      ))}
+    <nav class="hidden md:flex items-center gap-7" aria-label="Main">
+      {navLinks.map((link) => {
+        const isCurrent = normalize(link.href) === currentPath;
+        return (
+          <a
+            href={link.href}
+            aria-current={isCurrent ? 'page' : undefined}
+            class:list={[
+              'text-small font-medium transition-colors rounded',
+              isCurrent ? 'text-neutral-900' : 'text-neutral-600 hover:text-neutral-900',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
 
       {showCTA && (
-        <a href={ctaLink.href} class="btn btn-primary text-small py-2 px-4">
-          {ctaLink.label}
+        <a href={permitNav.url} class="btn btn-primary text-small py-2 px-4">
+          Explore PermitNav
         </a>
       )}
     </nav>
@@ -53,34 +54,43 @@ const ctaLink = variant === 'company'
     <!-- Mobile Menu Button -->
     <button
       type="button"
-      class="md:hidden p-2 -mr-2 text-neutral-600 hover:text-neutral-900"
-      aria-label="Toggle menu"
+      class="md:hidden p-2 -mr-2 text-neutral-600 hover:text-neutral-900 rounded"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
       id="mobile-menu-button"
     >
-      <svg class="w-6 h-6 menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-6 h-6 menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
-      <svg class="w-6 h-6 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-6 h-6 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
 
   <!-- Mobile Navigation -->
-  <nav class="mobile-nav hidden md:hidden bg-white border-t border-neutral-100" id="mobile-nav">
-    <div class="container-wide px-4 py-4 flex flex-col gap-4">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="text-body font-medium text-neutral-600 hover:text-neutral-900 py-2"
-        >
-          {link.label}
-        </a>
-      ))}
+  <nav class="mobile-nav hidden md:hidden bg-white border-t border-neutral-100" id="mobile-nav" aria-label="Main">
+    <div class="container-wide px-4 py-4 flex flex-col gap-1">
+      {navLinks.map((link) => {
+        const isCurrent = normalize(link.href) === currentPath;
+        return (
+          <a
+            href={link.href}
+            aria-current={isCurrent ? 'page' : undefined}
+            class:list={[
+              'text-body font-medium py-3 rounded',
+              isCurrent ? 'text-neutral-900' : 'text-neutral-600 hover:text-neutral-900',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
 
       {showCTA && (
-        <a href={ctaLink.href} class="btn btn-primary text-center mt-2">
-          {ctaLink.label}
+        <a href={permitNav.url} class="btn btn-primary text-center mt-3">
+          Explore PermitNav
         </a>
       )}
     </div>
@@ -89,45 +99,53 @@ const ctaLink = variant === 'company'
 
 <style>
   .header.scrolled {
-    @apply border-neutral-200 shadow-sm;
+    @apply border-neutral-100 shadow-sm;
+  }
+
+  .skip-link {
+    @apply absolute left-4 -top-12 z-50 bg-white text-primary-dark px-4 py-2 rounded-lg shadow-card;
+  }
+
+  .skip-link:focus {
+    @apply top-2;
   }
 </style>
 
 <script>
-  // Scroll shadow effect
   const header = document.querySelector('.header');
 
   function updateHeaderShadow() {
-    if (window.scrollY > 10) {
-      header?.classList.add('scrolled');
-    } else {
-      header?.classList.remove('scrolled');
-    }
+    header?.classList.toggle('scrolled', window.scrollY > 10);
   }
 
   window.addEventListener('scroll', updateHeaderShadow, { passive: true });
   updateHeaderShadow();
 
-  // Mobile menu toggle
   const menuButton = document.getElementById('mobile-menu-button');
   const mobileNav = document.getElementById('mobile-nav');
   const menuIcon = menuButton?.querySelector('.menu-icon');
   const closeIcon = menuButton?.querySelector('.close-icon');
 
-  menuButton?.addEventListener('click', () => {
-    const isOpen = mobileNav?.classList.contains('hidden');
+  function setMenu(open: boolean) {
+    mobileNav?.classList.toggle('hidden', !open);
+    menuIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+    menuButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
 
-    mobileNav?.classList.toggle('hidden', !isOpen);
-    menuIcon?.classList.toggle('hidden', isOpen);
-    closeIcon?.classList.toggle('hidden', !isOpen);
+  menuButton?.addEventListener('click', () => {
+    setMenu(mobileNav?.classList.contains('hidden') ?? false);
   });
 
-  // Close mobile menu on link click
   mobileNav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileNav?.classList.add('hidden');
-      menuIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-    });
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !mobileNav?.classList.contains('hidden')) {
+      setMenu(false);
+      menuButton?.focus();
+    }
   });
 </script>

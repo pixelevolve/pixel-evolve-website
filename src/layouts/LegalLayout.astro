@@ -13,7 +13,7 @@ const { title, description, lastUpdated } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <Header slot="header" variant="company" showCTA={false} />
+  <Header slot="header" />
 
   <div class="bg-neutral-50 py-16">
     <article class="container-narrow px-4">
@@ -32,7 +32,7 @@ const { title, description, lastUpdated } = Astro.props;
     </article>
   </div>
 
-  <Footer slot="footer" variant="company" />
+  <Footer slot="footer" />
 </BaseLayout>
 
 <style>
@@ -69,7 +69,7 @@ const { title, description, lastUpdated } = Astro.props;
   }
 
   .prose a {
-    @apply text-primary hover:text-primary-dark underline;
+    @apply text-primary-dark hover:text-[#1e3a8a] underline;
   }
 
   .prose strong {

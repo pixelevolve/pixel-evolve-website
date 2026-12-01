@@ -45,7 +45,31 @@
   }
 
   a {
-    @apply text-primary hover:text-primary-dark transition-colors;
+    @apply text-primary-dark hover:text-[#1e3a8a] transition-colors;
+  }
+
+  /* Visible keyboard focus for all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -56,7 +80,7 @@
   }
 
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-dark shadow-sm hover:shadow-md;
+    @apply bg-primary-dark text-white hover:bg-[#1e3a8a] hover:text-white shadow-sm hover:shadow-md;
   }
 
   .btn-evolve {
@@ -64,7 +88,7 @@
   }
 
   .btn-ghost {
-    @apply bg-transparent text-neutral-700 hover:bg-neutral-100 border border-neutral-200;
+    @apply bg-white text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 border border-neutral-200;
   }
 
   .card {
@@ -87,7 +111,7 @@
 /* Utility styles */
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-dark via-primary to-evolve;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-dark via-primary to-evolve-dark;
   }
 
   .bg-gradient-hero {

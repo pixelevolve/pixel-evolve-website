@@ -9,4 +9,8 @@ export default defineConfig({
     sitemap(),
   ],
   output: 'static',
+  // SmartLang is discontinued; keep its old URL working.
+  redirects: {
+    '/translate': '/products/#smartlang',
+  },
 });

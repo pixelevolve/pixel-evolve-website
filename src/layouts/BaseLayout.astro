@@ -25,6 +25,8 @@ const {
 } = Astro.props;
 
 const siteName = 'PixelEvolve';
+// Open Graph and Twitter require absolute image URLs.
+const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).href;
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 ---
 
@@ -53,7 +55,9 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={siteName} />
 
     <!-- Twitter -->
@@ -61,7 +65,7 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
     <meta property="twitter:url" content={canonicalUrl} />
     <meta property="twitter:title" content={fullTitle} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImage} />
+    <meta property="twitter:image" content={ogImageUrl} />
 
     <!-- JSON-LD Structured Data Slot -->
     <slot name="head" />
@@ -69,7 +73,7 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
   <body class="min-h-screen flex flex-col">
     <slot name="header" />
 
-    <main class="flex-1">
+    <main id="main" class="flex-1" tabindex="-1">
       <slot />
     </main>
 
