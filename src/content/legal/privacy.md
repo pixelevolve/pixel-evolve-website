@@ -1,11 +1,17 @@
 ---
 title: Privacy Policy
-lastUpdated: 2025-12-07
+lastUpdated: 2026-12-01
 ---
 
 ## Introduction
 
 PixelEvolve AB ("we", "us", or "our"), a company registered in Sweden (Org.nr: 559493-7418), is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our services.
+
+## Product-Specific Privacy Notices
+
+Some of our products have a privacy notice of their own, which describes that product's data processing in detail. Where a product has its own notice, that notice applies to the product, and it takes precedence over this general policy wherever the two differ.
+
+- **PermitNav** ([permitnav.pixel-evolve.com](https://permitnav.pixel-evolve.com)): see the [PermitNav Privacy Notice and Terms](https://permitnav.pixel-evolve.com/privacy). PermitNav uses different AI providers, sign-in and hosting services from those described below, sets no analytics cookies, and sends questions to AI model providers outside the EU. Its notice says which providers, where, and under which safeguards.
 
 ## Information We Collect
 
