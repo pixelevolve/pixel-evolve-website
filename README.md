@@ -108,9 +108,9 @@ The site will be available at `http://localhost:4321`
 
 ### GDPR Compliant
 
-- Cookie consent banner with granular controls
+- No cookies, analytics or tracking
 - Privacy policy and terms of service
-- Consent stored in local storage
+
 
 ## Pages
 
