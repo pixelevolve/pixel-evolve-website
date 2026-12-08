@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-08
 ---
 
 ## Who we are
@@ -14,6 +14,7 @@ This policy covers this website, pixel-evolve.com, and email you send us. It als
 Some of our products have a privacy notice of their own, which describes that product's data processing in detail. Where a product has its own notice, that notice applies to the product, and it takes precedence over this general policy wherever the two differ.
 
 - **PermitNav** ([permitnav.pixel-evolve.com](https://permitnav.pixel-evolve.com)): see the [PermitNav Privacy Notice and Terms](https://permitnav.pixel-evolve.com/privacy). PermitNav uses different AI providers, sign-in and hosting services from those described below, sets no analytics cookies, and sends questions to AI model providers outside the EU. Its notice says which providers, where, and under which safeguards.
+- **IB to K4 Converter** ([k4.pixel-evolve.com](https://k4.pixel-evolve.com)): see the [IB to K4 Converter Privacy Notice](https://k4.pixel-evolve.com/privacy). The converter processes uploaded Interactive Brokers statements in server memory without storing them, uses Clerk for sign-in and Stripe for payment, and runs on Google Cloud in Finland. Its notice says what is kept, for how long, and under which safeguards.
 
 ## In short
 
