@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
-import FeaturedProject from '../components/FeaturedProject.astro';
+import ProductFeature from '../components/ProductFeature.astro';
 import WhatWeBuild from '../components/WhatWeBuild.astro';
-import { company, permitNav } from '../data/site';
+import { company, permitNav, products } from '../data/site';
 
 const title = 'Practical software and AI-powered products';
 const description =
-  'PixelEvolve AB is an independent software company in Stockholm, building practical software and AI-powered products. Our current project is PermitNav.';
+  'PixelEvolve AB is an independent software company in Stockholm, building practical software and AI-powered products, including PermitNav and the IB to K4 Converter.';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -38,9 +38,15 @@ const schema = {
     secondaryCta={{ text: 'View products', link: '/products/' }}
   />
 
-  <section class="section bg-white" aria-label="Featured project">
+  <section class="section bg-white" aria-labelledby="products-heading">
     <div class="container-wide">
-      <FeaturedProject />
+      <div class="max-w-2xl mb-10">
+        <h2 id="products-heading" class="text-h2 mb-3">Products</h2>
+        <p class="text-body text-neutral-600">Tools we have built and run ourselves.</p>
+      </div>
+      <div class="space-y-8">
+        {products.map((product) => <ProductFeature product={product} />)}
+      </div>
     </div>
   </section>
 

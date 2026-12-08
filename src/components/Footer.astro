@@ -1,16 +1,16 @@
 ---
 import Logo from './Logo.astro';
-import { company, permitNav } from '../data/site';
+import { company, products } from '../data/site';
 
 const productLinks = [
-  { href: permitNav.url, label: 'PermitNav' },
+  ...products.map((product) => ({ href: product.url, label: product.name })),
   { href: '/products/', label: 'All products' },
 ];
 
 const legalLinks = [
   { href: '/privacy/', label: 'Privacy Policy' },
   { href: '/terms/', label: 'Terms of Service' },
-  { href: permitNav.privacyUrl, label: 'PermitNav Privacy Notice' },
+  ...products.map((product) => ({ href: product.privacyUrl, label: `${product.name} Privacy Notice` })),
 ];
 
 const linkClass = 'text-small text-neutral-300 hover:text-white transition-colors rounded';
