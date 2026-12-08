@@ -1,17 +1,17 @@
 # PixelEvolve Website
 
-The company website for PixelEvolve AB, an independent software company in Stockholm. It features **PermitNav**, our current public project.
+The company website for PixelEvolve AB, an independent software company in Stockholm. It features our products **PermitNav** and the **IB to K4 Converter**.
 
 ## Overview
 
 PixelEvolve builds practical software and AI-powered products. The site has:
 
-- **Homepage** (`/`): company positioning, featured project (PermitNav), areas of work
-- **Products** (`/products/`): PermitNav (active) and SmartLang (discontinued, archived)
+- **Homepage** (`/`): company positioning, products (PermitNav, IB to K4 Converter), areas of work
+- **Products** (`/products/`): PermitNav and IB to K4 Converter (active), SmartLang (discontinued, archived)
 - **Legal pages** (`/privacy/`, `/terms/`)
 
 `/translate/` used to be the SmartLang landing page and now redirects to `/products/#smartlang`.
-Shared company and product facts live in `src/data/site.ts`.
+Shared company and product facts live in `src/data/site.ts`. To add a product, add it to `products` there.
 
 **Live Site**: [https://pixel-evolve.com](https://pixel-evolve.com)
 
@@ -32,7 +32,7 @@ pixel-evolve-web/
 │   │   ├── Header.astro
 │   │   ├── Footer.astro
 │   │   ├── Hero.astro
-│   │   ├── FeaturedProject.astro
+│   │   ├── ProductFeature.astro
 │   │   ├── WhatWeBuild.astro
 │   │   └── ...
 │   ├── layouts/          # Page layouts

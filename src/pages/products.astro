@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import FeaturedProject from '../components/FeaturedProject.astro';
-import { k4Converter } from '../data/site';
+import ProductFeature from '../components/ProductFeature.astro';
+import { products } from '../data/site';
 
 const title = 'Products';
 const description =
@@ -25,52 +25,9 @@ const description =
   <section class="section pt-12 bg-white" aria-labelledby="active-heading">
     <div class="container-wide">
       <h2 id="active-heading" class="text-small font-semibold uppercase tracking-wider text-neutral-600 mb-5">Active</h2>
-      <FeaturedProject eyebrow="" headingLevel="h3" />
-
-      <article id="k4-converter" class="mt-8 rounded-2xl border border-neutral-200 bg-white shadow-card p-6 sm:p-8 md:p-10 scroll-mt-24" aria-labelledby="k4-title">
-        <div class="grid gap-8 lg:grid-cols-5 lg:gap-12">
-          <div class="lg:col-span-3">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-3 mb-5">
-              <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[10px] bg-primary/10 text-primary-dark" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                </svg>
-              </div>
-              <h3 id="k4-title" class="text-h3 text-neutral-900 m-0">{k4Converter.name}</h3>
-            </div>
-
-            <p class="text-h4 text-neutral-900 mb-4">{k4Converter.headline}</p>
-            <p class="text-body text-neutral-600 mb-8 max-w-xl">{k4Converter.description}</p>
-
-            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-              <a href={k4Converter.url} class="btn btn-ghost px-7 py-3 w-full sm:w-auto">
-                Open the converter
-                <span aria-hidden="true" class="ml-2">→</span>
-              </a>
-              <p class="text-small font-medium text-neutral-700">{k4Converter.pricing}</p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-2 rounded-xl bg-neutral-50 border border-neutral-100 p-6">
-            <p class="text-small font-semibold text-neutral-900 mb-4">What it does</p>
-            <ul class="space-y-3" role="list">
-              {k4Converter.features.map((feature) => (
-                <li class="flex gap-3 text-small text-neutral-700">
-                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-evolve-dark" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
-                  </svg>
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <p class="mt-8 border-t border-neutral-100 pt-4 text-small text-neutral-600">
-          {k4Converter.disclaimer}
-          See the <a href={k4Converter.privacyUrl} class="underline">converter's privacy notice</a>.
-        </p>
-      </article>
+      <div class="space-y-8">
+        {products.map((product) => <ProductFeature product={product} />)}
+      </div>
     </div>
   </section>
 
