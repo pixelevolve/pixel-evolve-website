@@ -6,10 +6,18 @@ import Footer from '../components/Footer.astro';
 export interface Props {
   title: string;
   description: string;
-  lastUpdated?: string;
+  lastUpdated?: Date;
 }
 
 const { title, description, lastUpdated } = Astro.props;
+
+// e.g. "8 December 2026"; UTC so the build machine's time zone cannot shift the day.
+const lastUpdatedText = lastUpdated?.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
 <BaseLayout title={title} description={description}>
@@ -21,7 +29,7 @@ const { title, description, lastUpdated } = Astro.props;
         <h1 class="text-h1 text-neutral-900 mb-4">{title}</h1>
         {lastUpdated && (
           <p class="text-small text-neutral-400">
-            Last updated: {lastUpdated}
+            Last updated: <time datetime={lastUpdated?.toISOString().slice(0, 10)}>{lastUpdatedText}</time>
           </p>
         )}
       </header>
