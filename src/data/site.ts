@@ -32,3 +32,21 @@ export const permitNav = {
   disclaimer:
     'PermitNav provides legal information, not legal advice or representation, and is not affiliated with Migrationsverket. Decisions on permits are made by the Swedish authorities.',
 };
+
+export const k4Converter = {
+  name: 'IB to K4 Converter',
+  url: 'https://k4.pixel-evolve.com/',
+  privacyUrl: 'https://k4.pixel-evolve.com/privacy',
+  headline: 'Interactive Brokers trades, turned into K4 numbers in SEK.',
+  description:
+    'Upload an Interactive Brokers activity statement and get the figures for the Swedish K4 form in SEK, calculated with Riksbank exchange rates and the average cost method (genomsnittsmetoden), with an Excel file documenting every step.',
+  pricing: 'Free preview · 29 SEK per download, no subscription',
+  features: [
+    'Stocks and options traded on Interactive Brokers',
+    'Riksbank exchange rates for each transaction date',
+    'Flags positions it cannot calculate instead of guessing',
+    'Uploaded statements are processed in memory, not stored',
+  ],
+  disclaimer:
+    'The converter helps you prepare the K4 form. It does not file your taxes or give tax advice.',
+};
