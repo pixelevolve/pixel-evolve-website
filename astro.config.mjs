@@ -9,8 +9,5 @@ export default defineConfig({
     sitemap(),
   ],
   output: 'static',
-  // SmartLang is discontinued; keep its old URL working.
-  redirects: {
-    '/translate': '/products/#smartlang',
-  },
+  // Redirects live in public/_redirects (real 301s on Cloudflare Pages).
 });

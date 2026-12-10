@@ -1,0 +1,4 @@
+# SmartLang is discontinued; send its old URLs to the archived entry.
+/translate   /products/#smartlang  301
+/translate/  /products/#smartlang  301
+/translate/* /products/#smartlang  301
