@@ -7,10 +7,10 @@ The company website for PixelEvolve AB, an independent software company in Stock
 PixelEvolve builds practical software and AI-powered products. The site has:
 
 - **Homepage** (`/`): company positioning, products (PermitNav, IB to K4 Converter), areas of work
-- **Products** (`/products/`): PermitNav and IB to K4 Converter (active), SmartLang (discontinued, archived)
+- **Products** (`/products/`): PermitNav and IB to K4 Converter
 - **Legal pages** (`/privacy/`, `/terms/`)
 
-`/translate/` used to be the SmartLang landing page and now redirects to `/products/#smartlang`.
+`/translate/` used to be the landing page for SmartLang (discontinued) and now redirects to `/products/`.
 Shared company and product facts live in `src/data/site.ts`. To add a product, add it to `products` there.
 
 **Live Site**: [https://pixel-evolve.com](https://pixel-evolve.com)
@@ -117,7 +117,7 @@ The site will be available at `http://localhost:4321`
 - **Homepage** (`/`)
 - **Products** (`/products/`)
 - **Privacy Policy** (`/privacy/`) and **Terms of Service** (`/terms/`)
-- `/translate/` redirects to `/products/#smartlang`
+- `/translate/` redirects to `/products/`
 
 ## Design System
 

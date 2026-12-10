@@ -7,7 +7,7 @@ import { products } from '../data/site';
 
 const title = 'Products';
 const description =
-  'Products by PixelEvolve AB: PermitNav, a free AI-powered tool for exploring Swedish work and residence permit rules, the IB to K4 Converter for Swedish tax filing, and earlier projects.';
+  'Products by PixelEvolve AB: PermitNav, a free AI-powered tool for exploring Swedish work and residence permit rules, the IB to K4 Converter for Swedish tax filing.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -17,47 +17,17 @@ const description =
     <div class="container-wide px-4 pt-16 pb-12 md:pt-20">
       <h1 class="text-h1 mb-3">Products</h1>
       <p class="text-lg text-neutral-600 max-w-2xl">
-        What we are working on now, and what we have built before.
+        Tools we have built and run ourselves.
       </p>
     </div>
   </section>
 
   <section class="section pt-12 bg-white" aria-labelledby="active-heading">
     <div class="container-wide">
-      <h2 id="active-heading" class="text-small font-semibold uppercase tracking-wider text-neutral-600 mb-5">Active</h2>
+      <h2 id="active-heading" class="sr-only">Current products</h2>
       <div class="space-y-8">
         {products.map((product) => <ProductFeature product={product} />)}
       </div>
-    </div>
-  </section>
-
-  <section class="section pt-0 bg-white" aria-labelledby="archived-heading">
-    <div class="container-wide">
-      <h2 id="archived-heading" class="text-small font-semibold uppercase tracking-wider text-neutral-600 mb-5">Archived</h2>
-
-      <article id="smartlang" class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8 scroll-mt-24" aria-labelledby="smartlang-title">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-3 mb-4">
-          <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[10px] bg-neutral-200 text-neutral-600" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-              <circle cx="12" cy="12" r="8" />
-              <circle cx="12" cy="12" r="4" />
-              <line x1="2" y1="12" x2="6" y2="12" />
-              <line x1="18" y1="12" x2="22" y2="12" />
-              <line x1="12" y1="2" x2="12" y2="6" />
-              <line x1="12" y1="18" x2="12" y2="22" />
-            </svg>
-          </div>
-          <h3 id="smartlang-title" class="text-h4 text-neutral-900 m-0">SmartLang</h3>
-          <span class="inline-flex items-center rounded-full bg-neutral-200 px-3 py-1 text-small font-medium text-neutral-700">
-            Discontinued
-          </span>
-        </div>
-
-        <p class="text-body text-neutral-600 max-w-2xl">
-          SmartLang was an AI-powered translation app for Shopify stores. It translated product content while
-          keeping brand terms unchanged. SmartLang is no longer offered and is listed here as part of our earlier work.
-        </p>
-      </article>
     </div>
   </section>
 
