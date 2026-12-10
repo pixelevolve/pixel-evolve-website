@@ -12,8 +12,9 @@ These terms apply to this website, pixel-evolve.com, which is run by PixelEvolve
 Each of our products sets out its own terms of use, and those terms apply when you use the product.
 
 - **PermitNav** ([permitnav.pixel-evolve.com](https://permitnav.pixel-evolve.com)): see the terms of use in the [PermitNav Privacy Notice and Terms](https://permitnav.pixel-evolve.com/privacy).
+- **IB to K4 Converter** ([k4.pixel-evolve.com](https://k4.pixel-evolve.com)): see the [IB to K4 Converter Terms](https://k4.pixel-evolve.com/terms), which cover price, payment and the right of withdrawal.
 
-PermitNav provides legal information, not legal advice or representation, and is not Migrationsverket.
+PermitNav provides legal information, not legal advice or representation, and is not Migrationsverket. The IB to K4 Converter is a calculation tool, not tax advice, and is not affiliated with Skatteverket.
 
 ## Using this website
 
