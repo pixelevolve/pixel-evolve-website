@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-10
 ---
 
 ## About these terms
@@ -14,8 +14,6 @@ Each of our products sets out its own terms of use, and those terms apply when y
 - **PermitNav** ([permitnav.pixel-evolve.com](https://permitnav.pixel-evolve.com)): see the terms of use in the [PermitNav Privacy Notice and Terms](https://permitnav.pixel-evolve.com/privacy).
 
 PermitNav provides legal information, not legal advice or representation, and is not Migrationsverket.
-
-SmartLang, a translation app for Shopify stores we previously offered, has been discontinued and is no longer available.
 
 ## Using this website
 
